@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Predictor</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      padding: 50px;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>💖 Love Future Predictor</h2>
+
+<input id="name1" placeholder="Enter Boy Name"><br>
+<input id="name2" placeholder="Enter Girl Name"><br>
+
+<button onclick="predict()">Start</button>
+
+<div id="result"></div>
+
+<script>
+function predict() {
+  let n1 = document.getElementById("name1").value;
+  let n2 = document.getElementById("name2").value;
+
+  if(n1=="" || n2==""){
+    document.getElementById("result").innerText="Enter both names!";
+    return;
+  }
+
+  let results = [
+    "❤️ " + n1 + " & " + n2 + " will live in true love forever!",
+    "💔 " + n1 + " & " + n2 + " will face ups and downs.",
+    "💖 " + n1 + " & " + n2 + " are made for each other!",
+    "😢 " + n1 + " & " + n2 + " may not last long.",
+    "🔥 " + n1 + " & " + n2 + " will have a strong bond!"
+  ];
+
+  let random = results[Math.floor(Math.random()*results.length)];
+  document.getElementById("result").innerText = random;
+}
+</script>
+
+</body>
+</html>
